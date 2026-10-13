@@ -19,8 +19,6 @@ const MAP_BOUNDS = [
 
 // ====================================================
 // DATA PRODUK — 19 VARIAN
-// Series dengan MAP: Gourmet, Signature Tea
-// Series TANPA MAP: Fun-Flavor (Tea Bag), Jumbo, Signature Blend (Wasgitel)
 // ====================================================
 
 const products = [
@@ -32,11 +30,13 @@ const products = [
         withMap: true,
         ingredientsEN: [
             { icon: '🍃', name: 'White Tea' }, { icon: '🌼', name: 'Osmanthus' },
-            { icon: '🌹', name: 'Rose' }, { icon: '🍓', name: 'Strawberry' }, { icon: '🐉', name: 'Dragon Fruit' }
+            { icon: '🌹', name: 'Rose' }, { icon: '🍓', name: 'Strawberry' }, 
+            { iconImg: 'buahnaga.png', name: 'Dragon Fruit' }
         ],
         ingredientsID: [
             { icon: '🍃', name: 'Teh Putih' }, { icon: '🌼', name: 'Osmanthus' },
-            { icon: '🌹', name: 'Mawar' }, { icon: '🍓', name: 'Strawberry' }, { icon: '🐉', name: 'Buah Naga' }
+            { icon: '🌹', name: 'Mawar' }, { icon: '🍓', name: 'Strawberry' }, 
+            { iconImg: 'buahnaga.png', name: 'Buah Naga' }
         ],
         storyEN: [
             `She is the embodiment of Purity, Grace, Intellect, and Dignity — a seamless harmony, the most exalted tribute to Womanhood. From her heart, nobility is born; from her countenance, the beauty of the universe radiates; from her conduct, the world's heirs descend.`,
@@ -430,6 +430,7 @@ const products = [
     {
         id: 'wasgitel', nama: 'Wasgitel', series: 'Signature Blend', origin: 'Tea N Tales',
         coords: null, zoom: null, emoji: '🍃', color: '#4a7c2e',
+        image: 'wasgitel.png',                                  // ← FOTO WASGITEL
         withMap: false,
         ingredientsEN: [
             { icon: '🫚', name: 'Ginger' }, { icon: '🌾', name: 'Lemongrass' }, { icon: '🍬', name: 'Rock Sugar' }
@@ -475,7 +476,6 @@ function renderCards() {
             ? `background: #f5f0e1;`
             : `background: linear-gradient(135deg, ${product.color}, ${shadeColor(product.color, -30)});`;
 
-        // Card body: hanya tampilkan origin KALAU ada map (withMap: true)
         const originLine = product.withMap 
             ? `<p>📍 ${product.origin}</p>` 
             : '';
@@ -491,14 +491,12 @@ function renderCards() {
             </div>
         `;
 
-        // Klik card — pilih modal berdasarkan withMap
         if (product.withMap) {
             card.addEventListener('click', () => openStory(product.id));
         } else {
             card.addEventListener('click', () => openJumboStory(product.id));
         }
 
-        // Append ke grid sesuai series
         if (product.series === 'Gourmet Tea Series') {
             if (gourmet) gourmet.appendChild(card);
         } else if (product.series === 'Signature Tea Series') {
@@ -524,7 +522,7 @@ function shadeColor(hex, percent) {
 
 
 // ====================================================
-// MAP (untuk varian dengan map)
+// MAP
 // ====================================================
 
 let map = null;
@@ -563,16 +561,22 @@ function initMap() {
 
 
 // ====================================================
-// HELPER — BUILD INGREDIENTS & PARAGRAPHS
+// HELPER — BUILD INGREDIENTS (SUPPORT CUSTOM IMAGE)
 // ====================================================
 
 function buildIngredients(ingredients) {
-    return ingredients.map(ing => `
-        <div class="ingredient-item">
-            <span class="ingredient-icon">${ing.icon}</span>
-            <span class="ingredient-name">${ing.name}</span>
-        </div>
-    `).join('');
+    return ingredients.map(ing => {
+        const iconHTML = ing.iconImg
+            ? `<img src="${ing.iconImg}" alt="${ing.name}" class="ingredient-custom-icon">`
+            : `<span class="ingredient-icon">${ing.icon}</span>`;
+
+        return `
+            <div class="ingredient-item">
+                ${iconHTML}
+                <span class="ingredient-name">${ing.name}</span>
+            </div>
+        `;
+    }).join('');
 }
 
 function buildParagraphs(paragraphs, highlightWord = '') {
@@ -603,19 +607,17 @@ function splitTitleIntoWords(titleId, titleText) {
 
 const totalSlides = 2;
 
-// State untuk Story Modal (dengan map)
 let activeWordTimers = [];
 let currentSlide = 0;
 let isSliding = false;
 
-// State untuk Jumbo Modal (tanpa map)
 let jumboCurrentSlide = 0;
 let jumboIsSliding = false;
 let jumboActiveWordTimers = [];
 
 
 // ====================================================
-// OPEN STORY (dengan MAP) — hanya untuk Gourmet & Signature Tea
+// OPEN STORY (dengan MAP)
 // ====================================================
 
 function resetStoryAnimation() {
@@ -821,7 +823,7 @@ function closeStory() {
 
 
 // ====================================================
-// OPEN JUMBO STORY (TANPA MAP) — untuk Tea Bag, Jumbo & Wasgitel
+// OPEN JUMBO STORY (TANPA MAP)
 // ====================================================
 
 function resetJumboAnimation() {
@@ -946,10 +948,9 @@ function openJumboStory(productId) {
 
     document.getElementById('jumboSeries').textContent = product.series;
 
-    // Origin: tampilin asal daerah hanya kalau ada, kalau engga tampil series label
     const originText = product.origin && product.origin !== 'Tea N Tales' 
         ? `🍃 ${product.origin}` 
-        : `🍃 Tea N Tales — Indonesian Premium Tea`;
+        : `🍃 Tea N Tales — Indonesian Loose Tea`;
     document.getElementById('jumboOrigin').textContent = originText;
 
     populateJumboSlides(product);
@@ -1188,4 +1189,6 @@ initApp();
 console.log('🍵 Tea & Tales — Landing Page Loaded (19 Varian)');
 console.log('📍 Dengan Map: Gourmet & Signature Tea Series');
 console.log('🚫 Tanpa Map: Tea Bag, Jumbo & Signature Blend');
+console.log('🎨 Custom Icon: buahnaga.png');
+console.log('📸 Foto Wasgitel: wasgitel.png');
 console.log(`📦 Total produk: ${products.length}`);
