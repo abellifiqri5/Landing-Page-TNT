@@ -27,20 +27,14 @@ html, body {
 
 /* ==================================================== */
 /* ============ E-CATALOGUE COVER ==================== */
-/* Responsive: desktop = cover, mobile = contain       */
+/* Pake <img> tag — 100% responsive di semua device   */
 /* ==================================================== */
 
 .ecatalogue-cover {
     position: relative;
     width: 100%;
     height: 100vh;
-    min-height: 600px;
-    /* Background utama: pakai cover untuk desktop */
-    background-image: url('background.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    /* Background color fallback sesuai warna background.png */
+    min-height: 500px;
     background-color: #f5ede1;
     overflow: hidden;
     display: flex;
@@ -48,14 +42,41 @@ html, body {
     justify-content: center;
 }
 
+/* Gambar background — pake object-fit contain biar full keliatan */
+.cover-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    /* Warna background fallback biar ga putih kalau gambar transparan */
+    background-color: #f5ede1;
+}
+
+/* Di desktop (layar lebar), pake cover biar full screen */
+@media (min-width: 1024px) and (orientation: landscape) {
+    .cover-bg-image {
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+
+/* Tombol scroll di bawah */
 .scroll-hint {
     position: absolute;
     bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
-    background: transparent;
-    border: none;
+    background: rgba(245, 240, 225, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(201, 169, 97, 0.4);
     color: var(--tea-green);
     font-family: 'Poppins', sans-serif;
     font-size: 0.85rem;
@@ -66,17 +87,22 @@ html, body {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 20px;
-    opacity: 0.75;
+    padding: 12px 26px;
+    border-radius: 40px;
+    opacity: 0.95;
     transition: all 0.4s ease;
     animation: scrollHintFade 3s ease-in-out infinite;
     white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .scroll-hint:hover {
     opacity: 1;
     letter-spacing: 5px;
     color: var(--tea-green-light);
+    background: rgba(245, 240, 225, 1);
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .scroll-hint .scroll-arrow {
@@ -86,7 +112,7 @@ html, body {
 }
 
 @keyframes scrollHintFade {
-    0%, 100% { opacity: 0.75; }
+    0%, 100% { opacity: 0.95; }
     50% { opacity: 1; }
 }
 
@@ -429,6 +455,7 @@ html, body {
 .jumbo-content {
     background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 24px;
     padding: 50px 60px;
     box-shadow: 
@@ -908,39 +935,10 @@ html, body {
 }
 
 /* ==================================================== */
-/* ============ RESPONSIVE — TABLET & MOBILE ========= */
+/* ============ RESPONSIVE — TABLET ================== */
 /* ==================================================== */
 
-@media (max-width: 1100px) {
-    .cover-title {
-        white-space: normal;
-    }
-}
-
 @media (max-width: 900px) {
-    /* COVER: tampil seluruh background */
-    .ecatalogue-cover {
-        height: 100vh;
-        min-height: 500px;
-        /* Di tablet: contain biar seluruh background keliatan */
-        background-size: contain;
-        background-position: center center;
-        background-color: #f5ede1;
-        /* Pattern cream di belakang biar ga kosong */
-        background-image: 
-            linear-gradient(160deg, #faf6ee 0%, #f5ede1 50%, #ede2cc 100%),
-            url('background.png');
-        background-size: 100% 100%, contain;
-        background-position: center center, center center;
-        background-repeat: no-repeat, no-repeat;
-    }
-
-    .scroll-hint {
-        bottom: 30px;
-        font-size: 0.78rem;
-        letter-spacing: 3px;
-    }
-
     .story-container {
         grid-template-columns: 1fr;
         grid-template-rows: 45vh 1fr;
@@ -976,77 +974,24 @@ html, body {
 }
 
 /* ==================================================== */
-/* ============ MOBILE (di bawah 768px) =============== */
-/* ==================================================== */
-
-@media (max-width: 768px) {
-    /* COVER MOBILE: pake contain biar seluruh gambar keliatan */
-    .ecatalogue-cover {
-        height: 100vh;
-        min-height: 500px;
-        /* Background pattern cream + background.png di tengah */
-        background: 
-            linear-gradient(160deg, #faf6ee 0%, #f5ede1 50%, #ede2cc 100%);
-        position: relative;
-    }
-
-    /* Background.png di tengah pake pseudo-element */
-    .ecatalogue-cover::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: url('background.png');
-        background-size: contain;
-        background-position: center center;
-        background-repeat: no-repeat;
-        z-index: 0;
-    }
-
-    /* Overlay cream subtle biar text di bawah kebaca */
-    .ecatalogue-cover::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to bottom, 
-            transparent 0%, 
-            transparent 60%, 
-            rgba(245, 237, 225, 0.85) 90%, 
-            rgba(245, 237, 225, 0.95) 100%);
-        z-index: 1;
-        pointer-events: none;
-    }
-
-    .scroll-hint {
-        z-index: 10;
-        bottom: 30px;
-        font-size: 0.75rem;
-        letter-spacing: 3px;
-        padding: 12px 24px;
-        background: rgba(255, 255, 255, 0.6);
-        border-radius: 30px;
-        backdrop-filter: blur(6px);
-        opacity: 0.9;
-    }
-}
-
-/* ==================================================== */
-/* ============ MOBILE KECIL (di bawah 600px) ========= */
+/* ============ RESPONSIVE — MOBILE ================== */
 /* ==================================================== */
 
 @media (max-width: 600px) {
     .ecatalogue-cover {
         height: 100vh;
-        min-height: 480px;
+        min-height: 400px;
     }
 
-    .ecatalogue-cover::before {
-        background-size: contain;
-        background-position: center 40%;
+    .cover-bg-image {
+        /* Di HP, contain biar seluruh gambar keliatan */
+        object-fit: contain;
+        object-position: center center;
     }
 
     .scroll-hint {
         bottom: 24px;
-        font-size: 0.7rem;
+        font-size: 0.72rem;
         letter-spacing: 2px;
         gap: 8px;
         padding: 10px 20px;
@@ -1087,17 +1032,12 @@ html, body {
 }
 
 /* ==================================================== */
-/* ============ MOBILE SUPER KECIL (di bawah 400px) === */
+/* ============ RESPONSIVE — SMALL MOBILE ============ */
 /* ==================================================== */
 
 @media (max-width: 400px) {
     .ecatalogue-cover {
-        min-height: 420px;
-    }
-
-    .ecatalogue-cover::before {
-        background-size: contain;
-        background-position: center 35%;
+        min-height: 350px;
     }
 
     .scroll-hint {
