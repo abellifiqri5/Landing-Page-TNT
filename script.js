@@ -18,7 +18,7 @@ const MAP_BOUNDS = [
 
 
 // ====================================================
-// DATA PRODUK — 19 VARIAN
+// DATA PRODUK — 27 VARIAN
 // ====================================================
 
 const products = [
@@ -39,12 +39,12 @@ const products = [
             { iconImg: 'buahnaga.png', name: 'Buah Naga' }
         ],
         storyEN: [
-            `She is the embodiment of Purity, Grace, Intellect, and Dignity — a seamless harmony, the most exalted tribute to Womanhood. From her heart, nobility is born; from her countenance, the beauty of the universe radiates; from her conduct, the world's heirs descend.`,
+            `it is the embodiment of Purity, Grace, Intellect, and Dignity — a seamless harmony, the most exalted tribute to Womanhood. From her heart, nobility is born; from her countenance, the beauty of the universe radiates; from her conduct, the world's heirs descend.`,
             `Within a cup of Cahyaningrum from Tea N Tales, white tea serves as the very radiance of purity and sincerity; osmanthus confers an aura of quiet authority; roses symbolize grace; while strawberry and dragon fruit imbue life with colour. Every sip draws you gently into a delightful journey of a life well-lived.`,
             GLOBAL_EN
         ],
         storyID: [
-            `Ia adalah lambang Kecucian, Keanggunan, Kecerdasan dan Martabat yang menyatu dalam harmoni yang sempurna, sebuah penghargaan tertinggi bagi para Wanita. Dari hatiNya melahirkan kemuliaan, dari wajahNya memancarkan indahNya semesta, dari lakunya menurunkan pewaris dunia.`,
+            `Ia adalah lambang Kesucian, Keanggunan, Kecerdasan dan Martabat yang menyatu dalam harmoni yang sempurna, sebuah penghargaan tertinggi bagi para Wanita. Dari hatiNya melahirkan kemuliaan, dari wajahNya memancarkan indahNya semesta, dari lakunya menurunkan pewaris dunia.`,
             `Dalam secangkir Cahyaningrum dari Tea N Tales, teh putih sebagai pancaran kemurnian dan ketulusan, osmanthus memberikan pesona wibawa, mawar melambangkan keanggunan, strawberry dan buah naga memberi warna kehidupan. Setiap teguknya membawa larut ke dalam pengalaman perjalanan hidup yang menyenangkan.`,
             GLOBAL_ID
         ]
@@ -177,14 +177,16 @@ const products = [
             { icon: '🍂', name: 'Teh Hitam' }, { icon: '🌺', name: 'Rosella' }, { icon: '🌼', name: 'Osmanthus' }
         ],
         storyEN: [
-            `Sriwedari is the embodiment of harmony — a grand garden where the wives of kings and nobles held counsel. Every petal is a poem, every fragrance a prayer, and every gust of wind carries an enduring serenity.`,
-            `Like a cup of tea she inspires: black tea is the pulse of strength, osmanthus the breath of peace, and hibiscus the smile of freshness.`,
-            `Sriwedari teaches us that gentleness is a weapon of the soul that never loses.`
+            `A manifestation of harmony, a royal garden where the king's queens and noblewomen once gathered.`,
+            `Each petal is a poem, each fragrance a prayer, and every breeze brings an unparalleled sense of peace.`,
+            `Just like that garden, Sriwedari from Tea N Tales blends the richness of black tea, the freshness of rosella, and the gentle touch of osmanthus.`,
+            `A symphony of beauty in every cup, inviting the soul to immerse in elegance.`
         ],
         storyID: [
-            `Sriwedari, perwujudan harmoni, taman agung tempat para istri raja dan bangsawan bercengkerama. Setiap kelopak bunga adalah puisi, setiap harum adalah doa, dan setiap hembusan angin membawa keteduhan yang tiada tara.`,
-            `Seperti secangkir teh yang ia inspirasikan: teh hitam sebagai nadi kekuatan, osmanthus sebagai napas kedamaian, dan rosella sebagai senyum kesegaran.`,
-            `Sriwedari mengajarkan bahwa kelembutan adalah senjata jiwa yang tak terkalahkan.`
+            `Sriwedari, perwujudan harmoni, taman agung tempat para istri raja dan bangsawan bercengkerama.`,
+            `Setiap kelopak bunga adalah puisi, setiap harum adalah doa, dan setiap hembusan angin membawa keteduhan yang tiada tara.`,
+            `Seperti taman itu, Sriwedari dari Tea N Tales memadukan rasa, kemewahan dari teh hitam, segar dari rosella, dan lembut dari osmanthus.`,
+            `Sebuah simfoni keindahan yang hadir dalam cangkir, membawa jiwa larut dalam keanggunan.`
         ]
     },
     {
@@ -426,28 +428,95 @@ const products = [
         ]
     },
 
-    // ============ SIGNATURE BLEND / WASGITEL (TANPA MAP) ============
+    // ============ LOOSE TEA SERIES (TANPA MAP - HANYA FOTO + GRAMASI) ============
+    // ⚠️ EDIT FIELD `weights` SESUAI GRAMASI ASLI TIAP VARIAN
     {
-        id: 'wasgitel', nama: 'Wasgitel', series: 'Signature Blend', origin: 'Tea N Tales',
+        id: 'wasgitel', nama: 'Wasgitel', series: 'Loose Tea', origin: 'Tea N Tales',
         coords: null, zoom: null, emoji: '🍃', color: '#4a7c2e',
-        image: 'wasgitel.png',                                  // ← FOTO WASGITEL
+        image: 'wasgitel-loose.png',
         withMap: false,
-        ingredientsEN: [
-            { icon: '🫚', name: 'Ginger' }, { icon: '🌾', name: 'Lemongrass' }, { icon: '🍬', name: 'Rock Sugar' }
-        ],
-        ingredientsID: [
-            { icon: '🫚', name: 'Jahe' }, { icon: '🌾', name: 'Serai' }, { icon: '🍬', name: 'Gula Batu' }
-        ],
-        storyEN: [
-            `Wasgitel is an acronym for "Wangi, Segar, Gula, Teh" — Fragrant, Fresh, Sugar, Tea — a traditional Central Javanese blend passed down from one generation to the next.`,
-            `In days of old, every morning farmers upon the mountain slopes would brew wasgitel before departing for the fields — to warm the body, clear the mind, and fortify the spirit. This tea is blended with ginger, lemongrass, and rock sugar, yielding a distinctive taste: warm, sweet, and invigorating. Wasgitel is not merely a drink — it is a ritual, a tradition, and a memory wrought from the land of Java.`,
-            GLOBAL_EN
-        ],
-        storyID: [
-            `Wasgitel adalah singkatan dari "Wangi, Segar, Gula, Teh" — racikan tradisional Jawa Tengah yang diwariskan dari generasi ke generasi.`,
-            `Dulu, setiap pagi para petani di lereng gunung menyeduh wasgitel sebelum turun ke sawah — agar badan hangat, pikiran jernih, dan tenaga kuat. Teh ini dicampur jahe, serai, dan gula batu, menghasilkan perpaduan rasa yang khas: hangat, manis, dan menyegarkan. Wasgitel bukan sekadar minuman — ia adalah ritual, tradisi, dan kenangan dari tanah Jawa.`,
-            GLOBAL_ID
-        ]
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'roasted-oolong', nama: 'Roasted Oolong', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🍂', color: '#8B6F47',
+        image: 'roasted-oolong.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'oolong-osmanthus', nama: 'Oolong Osmanthus', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🌼', color: '#D4A853',
+        image: 'oolong-osmanthus.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'oolong-milk-tea', nama: 'Oolong Milk Tea', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🥛', color: '#C9A87C',
+        image: 'oolong-milk-tea.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'jasmine-loose', nama: 'Jasmine Tea', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🌸', color: '#B8946F',
+        image: 'jasmine-loose.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'jasmine-green-tea', nama: 'Jasmine Green Tea', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🌿', color: '#7DA85B',
+        image: 'jasmine-green-tea.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'earl-grey', nama: 'Earl Grey', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🫖', color: '#8B7BA8',
+        image: 'earl-grey.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
+    },
+    {
+        id: 'morning-loose', nama: 'Morning Tea', series: 'Loose Tea', origin: 'Tea N Tales',
+        coords: null, zoom: null, emoji: '🌅', color: '#B8895C',
+        image: 'morning-loose.png',
+        withMap: false,
+        weights: ['500 g', '250 g', '100 g'],
+        ingredientsEN: [],
+        ingredientsID: [],
+        storyEN: [],
+        storyID: []
     }
 ];
 
@@ -493,6 +562,8 @@ function renderCards() {
 
         if (product.withMap) {
             card.addEventListener('click', () => openStory(product.id));
+        } else if (product.series === 'Loose Tea') {
+            card.addEventListener('click', () => openLooseStory(product.id));
         } else {
             card.addEventListener('click', () => openJumboStory(product.id));
         }
@@ -561,7 +632,7 @@ function initMap() {
 
 
 // ====================================================
-// HELPER — BUILD INGREDIENTS (SUPPORT CUSTOM IMAGE)
+// HELPER — BUILD INGREDIENTS
 // ====================================================
 
 function buildIngredients(ingredients) {
@@ -970,6 +1041,65 @@ function closeJumboStory() {
 
 
 // ====================================================
+// OPEN LOOSE STORY (FOTO + LOOSE TEA + GRAMASI)
+// ====================================================
+
+function openLooseStory(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    const modal = document.getElementById('looseModal');
+    const photoEl = document.getElementById('loosePhoto');
+    const weightEl = document.getElementById('looseWeight');
+
+    // Set foto
+    if (product.image) {
+        photoEl.innerHTML = `<img src="${product.image}" alt="${product.nama}">`;
+    } else {
+        photoEl.innerHTML = '';
+    }
+
+    // Set gramasi (dipisah pakai bullet •)
+    if (product.weights && product.weights.length > 0) {
+        const weightsHTML = product.weights
+            .map(w => `<span class="loose-weight-item">${w}</span>`)
+            .join('<span class="loose-weight-sep">•</span>');
+
+        weightEl.innerHTML = weightsHTML;
+
+        // Trigger animasi reveal setelah modal kebuka
+        setTimeout(() => {
+            weightEl.querySelectorAll('.loose-weight-item').forEach((item, i) => {
+                setTimeout(() => {
+                    item.classList.add('is-revealed');
+                }, i * 150);
+            });
+        }, 400);
+    } else {
+        weightEl.innerHTML = '';
+    }
+
+    // Buka modal
+    requestAnimationFrame(() => {
+        modal.classList.add('active');
+    });
+}
+
+function closeLooseStory() {
+    const modal = document.getElementById('looseModal');
+    modal.classList.remove('active');
+
+    // Reset animasi gramasi biar next open tetep animasi
+    const weightEl = document.getElementById('looseWeight');
+    if (weightEl) {
+        weightEl.querySelectorAll('.loose-weight-item').forEach(item => {
+            item.classList.remove('is-revealed');
+        });
+    }
+}
+
+
+// ====================================================
 // EVENT LISTENERS
 // ====================================================
 
@@ -984,6 +1114,9 @@ document.getElementById('jumboBackBtn').addEventListener('click', closeJumboStor
 
 document.getElementById('jumboPrev').addEventListener('click', () => goToJumboSlide(jumboCurrentSlide - 1));
 document.getElementById('jumboNext').addEventListener('click', () => goToJumboSlide(jumboCurrentSlide + 1));
+
+document.getElementById('looseCloseBtn').addEventListener('click', closeLooseStory);
+document.getElementById('looseBackBtn').addEventListener('click', closeLooseStory);
 
 // Swipe support — Story Modal
 (function initSwipe() {
@@ -1083,6 +1216,7 @@ document.getElementById('jumboNext').addEventListener('click', () => goToJumboSl
 document.addEventListener('keydown', (e) => {
     const storyModal = document.getElementById('storyModal');
     const jumboModal = document.getElementById('jumboModal');
+    const looseModal = document.getElementById('looseModal');
 
     if (storyModal.classList.contains('active')) {
         if (e.key === 'Escape') closeStory();
@@ -1094,6 +1228,10 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeJumboStory();
         if (e.key === 'ArrowRight') goToJumboSlide(jumboCurrentSlide + 1);
         if (e.key === 'ArrowLeft') goToJumboSlide(jumboCurrentSlide - 1);
+    }
+
+    if (looseModal.classList.contains('active')) {
+        if (e.key === 'Escape') closeLooseStory();
     }
 });
 
@@ -1186,9 +1324,9 @@ function initApp() {
 
 initApp();
 
-console.log('🍵 Tea & Tales — Landing Page Loaded (19 Varian)');
+console.log('🍵 Tea & Tales — Landing Page Loaded (27 Varian)');
 console.log('📍 Dengan Map: Gourmet & Signature Tea Series');
-console.log('🚫 Tanpa Map: Tea Bag, Jumbo & Signature Blend');
+console.log('🚫 Tanpa Map: Tea Bag, Jumbo');
+console.log('📸 Loose Tea (Foto + Multi Gramasi): ' + products.filter(p => p.series === 'Loose Tea').length + ' varian');
 console.log('🎨 Custom Icon: buahnaga.png');
-console.log('📸 Foto Wasgitel: wasgitel.png');
 console.log(`📦 Total produk: ${products.length}`);
