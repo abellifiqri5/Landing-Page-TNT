@@ -1403,47 +1403,49 @@ html, body {
 
 .loose-info {
     width: 100%;
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(201, 169, 97, 0.35);
-    border-radius: 12px;
-    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
 }
 
+/* Label "LOOSE TEA" — pill dengan border gold */
 .loose-label {
     font-family: 'Playfair Display', serif;
-    font-size: 1rem;
+    font-size: 1.05rem;
     color: var(--tea-green);
-    margin-bottom: 14px;
-    letter-spacing: 1.5px;
+    letter-spacing: 6px;
     text-transform: uppercase;
     font-weight: 700;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    padding: 10px 36px;
+    border: 2px solid var(--tea-gold);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    margin: 0;
+    line-height: 1;
 }
 
-.loose-label::before { content: '🍃'; font-size: 0.95rem; }
-
+/* List gramasi — single row, dipisah bullet */
 .loose-weight-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: 'Poppins', sans-serif;
 }
 
 .loose-weight-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background: #fff;
-    border: 1px solid rgba(201, 169, 97, 0.4);
-    border-radius: 24px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--tea-brown);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--tea-green);
+    letter-spacing: 1.5px;
     opacity: 0;
-    transform: translateY(10px) scale(0.9);
+    transform: translateY(8px);
     transition: 
         opacity 0.5s ease,
         transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1451,23 +1453,41 @@ html, body {
 
 .loose-weight-item.is-revealed {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
 }
 
-.loose-weight-icon {
-    font-size: 1rem;
-    line-height: 1;
-}
-
-.loose-weight-name {
-    font-weight: 600;
+/* Titik tebal (bullet) sebagai pemisah */
+.loose-weight-sep {
+    font-size: 1.3rem;
+    font-weight: 700;
     color: var(--tea-green);
-    letter-spacing: 0.5px;
+    line-height: 1;
+    user-select: none;
+    opacity: 0.85;
 }
+
+/* ==================== BACK BUTTON — LOOSE MODAL ==================== */
 
 .loose-content .back-btn {
-    margin-top: 0;
-    align-self: flex-start;
+    margin-top: 10px;
+    margin-bottom: 0;
+    align-self: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease 0.6s,
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+                background 0.3s,
+                box-shadow 0.3s;
+}
+
+.loose-modal.active .loose-content .back-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.loose-modal.active .loose-content .back-btn:hover {
+    transform: translateX(-5px);
+    background: var(--tea-green-light);
 }
 
 @media (max-width: 600px) {
@@ -1491,17 +1511,23 @@ html, body {
         border-radius: 8px;
     }
 
-    .loose-info {
-        padding: 14px 16px;
-    }
-
     .loose-label {
-        font-size: 0.9rem;
-        margin-bottom: 10px;
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+        padding: 8px 24px;
     }
 
     .loose-weight-item {
-        padding: 6px 12px;
-        font-size: 0.78rem;
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .loose-weight-sep {
+        font-size: 1.1rem;
+    }
+
+    .loose-content .back-btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
     }
 }

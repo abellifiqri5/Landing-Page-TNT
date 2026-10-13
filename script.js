@@ -429,13 +429,12 @@ const products = [
     },
 
     // ============ LOOSE TEA SERIES (TANPA MAP - HANYA FOTO + GRAMASI) ============
-    // ⚠️ EDIT FIELD `weights` SESUAI GRAMASI ASLI TIAP VARIAN
     {
         id: 'wasgitel', nama: 'Wasgitel', series: 'Loose Tea', origin: 'Tea N Tales',
         coords: null, zoom: null, emoji: '🍃', color: '#4a7c2e',
         image: 'wasgitel-loose.png',
         withMap: false,
-        weights: ['500 g', '250 g', '100 g'],
+        weights: ['90 g'],
         ingredientsEN: [],
         ingredientsID: [],
         storyEN: [],
@@ -1327,6 +1326,6 @@ initApp();
 console.log('🍵 Tea & Tales — Landing Page Loaded (27 Varian)');
 console.log('📍 Dengan Map: Gourmet & Signature Tea Series');
 console.log('🚫 Tanpa Map: Tea Bag, Jumbo');
-console.log('📸 Loose Tea (Foto + Multi Gramasi): ' + products.filter(p => p.series === 'Loose Tea').length + ' varian');
+console.log('📸 Loose Tea (Foto + Multi Gramasi + Back Button): ' + products.filter(p => p.series === 'Loose Tea').length + ' varian');
 console.log('🎨 Custom Icon: buahnaga.png');
 console.log(`📦 Total produk: ${products.length}`);
